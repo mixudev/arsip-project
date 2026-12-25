@@ -75,6 +75,15 @@
       websiteUrl: 'https://todolist-ten-theta-63.vercel.app/',
       githubUrl: '',
     },
+    {
+      id: 'jadwal-sholat',
+      category: 'website',
+      title: 'Jadwal Sholat',
+      description:
+        'Aplikasi web untuk melihat jadwal sholat harian dengan antarmuka sederhana dan mudah digunakan.',
+      websiteUrl: 'https://jadwal-sholat-omega.vercel.app/',
+      githubUrl: 'https://github.com/mixudev-labs/jadwal-sholat',
+    },
 
     // --- PACKAGE ---
     {
