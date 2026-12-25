@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="MIXUDEV — Arsip project pilihan oleh Lazuardi Mandegar. Koleksi eksperimen web, aplikasi, alat developer, dan eksplorasi desain."
+  />
+  <meta name="theme-color" content="#EDF2EE" />
+  <title>MIXUDEV — Arsip Project by Lazuardi Mandegar</title>
+
+  <!-- Fonts: JetBrains Mono (arsip & judul) + IBM Plex Sans (deskripsi nyaman dibaca) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500&family=JetBrains+Mono:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Modular CSS: Base Layer -->
+  <link rel="stylesheet" href="src/css/base/tokens.css" />
+  <link rel="stylesheet" href="src/css/base/reset.css" />
+  <link rel="stylesheet" href="src/css/base/typography.css" />
+
+  <!-- Modular CSS: Layout Layer -->
+  <link rel="stylesheet" href="src/css/layout/shell.css" />
+
+  <!-- Modular CSS: Components Layer -->
+  <link rel="stylesheet" href="src/css/components/header.css" />
+  <link rel="stylesheet" href="src/css/components/sidebar.css" />
+  <link rel="stylesheet" href="src/css/components/project-card.css" />
+
+  <!-- Modular CSS: Responsive Overrides -->
+  <link rel="stylesheet" href="src/css/layout/responsive.css" />
+</head>
+<body>
+  <a class="skip-link" href="#projects-grid">Langsung ke daftar project</a>
+
+  <!-- Header Banner — Bersih dengan satu garis bawah tegas (tanpa garis ganda) -->
+  <header class="site-header" role="banner">
+    <div class="site-header__frame" aria-hidden="true">
+      <span class="site-header__tick site-header__tick--tl"></span>
+      <span class="site-header__tick site-header__tick--tr"></span>
+      <span class="site-header__tick site-header__tick--bl"></span>
+      <span class="site-header__tick site-header__tick--br"></span>
+    </div>
+
+    <div class="site-header__inner">
+      <p class="site-header__eyebrow">
+        <span class="site-header__rule" aria-hidden="true"></span>
+        <span>Katalog Eksperimen &amp; Portofolio</span>
+        <span class="site-header__rule" aria-hidden="true"></span>
+      </p>
+      <h1 class="site-header__brand">MIXUDEV</h1>
+      <p class="site-header__subtitle">
+        arsip project by <span class="site-header__author">Lazuardi Mandegar</span>
+      </p>
+    </div>
+  </header>
+
+  <!-- Main Workspace: Sidebar Tab Kiri + Grid Kartu Project -->
+  <div class="workspace">
+    <!-- Left Minimal Menu Sidebar (hover untuk membuka link sosial) -->
+    <nav class="side-menu" id="side-menu" aria-label="Menu tautan sosial dan profil">
+      <button
+        type="button"
+        class="side-menu__trigger"
+        id="side-menu-trigger"
+        aria-expanded="false"
+        aria-controls="side-menu-panel"
+        aria-label="Buka menu tautan sosial"
+      >
+        <span class="side-menu__burger" aria-hidden="true">
+          <span></span>
+          <span></span>
+          <span></span>
+        </span>
+        <span class="side-menu__label">MENU</span>
+      </button>
+
+      <div class="side-menu__panel" id="side-menu-panel">
+        <div class="side-menu__panel-inner">
+          <ul class="side-menu__list" id="sidebar-tabs"></ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Project Archive Grid (dirender oleh projects.renderer.js) -->
+    <main class="archive-main" id="main-content">
+      <div class="archive-meta" aria-label="Ringkasan arsip">
+        <span class="archive-meta__count-wrap">
+          <span class="archive-meta__dot" aria-hidden="true"></span>
+          <span class="archive-meta__count" id="project-count">0 PROJECT</span>
+        </span>
+      </div>
+
+      <div class="archive-sections" id="projects-grid"></div>
+
+      <footer class="site-footer" role="contentinfo">
+        <p class="site-footer__text">&copy; 2026 MIXUDEV &mdash; Lazuardi Mandegar</p>
+      </footer>
+    </main>
+  </div>
+
+  <!-- Modular Monolith JS (kompatibel baik di file:// maupun HTTP server) -->
+  <script defer src="src/js/core/namespace.js"></script>
+  <script defer src="src/js/core/icons.js"></script>
+  <script defer src="src/js/modules/sidebar/sidebar.data.js"></script>
+  <script defer src="src/js/modules/sidebar/sidebar.renderer.js"></script>
+  <script defer src="src/js/modules/projects/projects.data.js"></script>
+  <script defer src="src/js/modules/projects/projects.store.js"></script>
+  <script defer src="src/js/modules/projects/projects.renderer.js"></script>
+  <script defer src="src/js/app.js"></script>
+</body>
+</html>

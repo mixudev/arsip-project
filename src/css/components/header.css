@@ -1,0 +1,102 @@
+/* ==========================================================================
+   HEADER BANNER — Clean Single Bottom Rule (Tanpa Garis Ganda)
+   ========================================================================== */
+
+.site-header {
+  position: relative;
+  width: 100%;
+  min-height: var(--header-height);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(42px, 6vh, 64px) clamp(24px, 5vw, 64px);
+  background-color: var(--color-header-bg);
+  background-image:
+    linear-gradient(
+      to bottom,
+      rgba(255, 255, 255, 0.45),
+      rgba(237, 242, 238, 0)
+    ),
+    radial-gradient(rgba(38, 83, 65, 0.055) 1px, transparent 0);
+  background-size: 100% 100%, 24px 24px;
+  border-bottom: var(--border-width) solid var(--color-border-strong);
+  overflow: hidden;
+}
+
+/* Tanda sudut arsitektural tipis di keempat sudut banner */
+.site-header__frame {
+  position: absolute;
+  inset: clamp(14px, 2vw, 22px) clamp(18px, 3vw, 38px);
+  pointer-events: none;
+}
+
+.site-header__tick {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border-color: var(--color-border-subtle);
+  border-style: solid;
+  border-width: 0;
+}
+
+.site-header__tick--tl {
+  top: 0;
+  left: 0;
+  border-top-width: 1.5px;
+  border-left-width: 1.5px;
+}
+
+.site-header__tick--tr {
+  top: 0;
+  right: 0;
+  border-top-width: 1.5px;
+  border-right-width: 1.5px;
+}
+
+.site-header__tick--bl {
+  bottom: 0;
+  left: 0;
+  border-bottom-width: 1.5px;
+  border-left-width: 1.5px;
+}
+
+.site-header__tick--br {
+  bottom: 0;
+  right: 0;
+  border-bottom-width: 1.5px;
+  border-right-width: 1.5px;
+}
+
+.site-header__inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  text-align: center;
+}
+
+.site-header__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.site-header__rule {
+  display: inline-block;
+  width: clamp(18px, 3vw, 34px);
+  height: 1px;
+  background-color: var(--color-accent-text);
+  opacity: 0.55;
+}
+
+.site-header__brand {
+  /* Seimbangkan ruang kosong kanan akibat letter-spacing */
+  padding-left: 0.08em;
+}
+
+.site-header__subtitle {
+  margin-top: -2px;
+}

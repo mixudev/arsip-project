@@ -1,0 +1,112 @@
+/* ==========================================================================
+   LAYOUT SHELL — Workspace, Categorized Sections & Modern Dividers
+   ========================================================================== */
+
+.workspace {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  width: 100%;
+  min-height: calc(100vh - var(--header-height));
+  padding-top: clamp(20px, 2.8vw, 32px);
+  padding-bottom: clamp(48px, 6vw, 76px);
+}
+
+.archive-main {
+  flex: 1 1 auto;
+  min-width: 0;
+  width: 100%;
+  max-width: var(--content-max-width);
+  margin: 0 auto;
+  padding-left: clamp(28px, 4vw, 56px);
+  padding-right: clamp(28px, 5vw, 76px);
+}
+
+/* Baris meta ringan tanpa border/kotak agar area atas tetap lega */
+.archive-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: clamp(22px, 2.8vw, 30px);
+}
+
+.archive-meta__count-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.archive-meta__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--color-accent);
+  flex-shrink: 0;
+}
+
+.archive-meta__count {
+  font-weight: 700;
+  color: var(--color-accent-text);
+}
+
+/* --- Kelompok Bagian Kategori (WEBSITE / PACKAGE / PROJECT) --- */
+.archive-sections {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(38px, 4.8vw, 56px);
+}
+
+.archive-section {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(16px, 2vw, 22px);
+}
+
+/* Pemisah kategori editorial modern: [▮] LABEL ────────── [03 ITEM] */
+.section-divider {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.section-divider__title-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.section-divider__marker {
+  width: 4px;
+  height: 15px;
+  border-radius: 1px;
+  background-color: var(--color-accent);
+  flex-shrink: 0;
+}
+
+.section-divider__line {
+  flex: 1 1 auto;
+  height: 1px;
+  background: linear-gradient(
+    to right,
+    var(--color-border-subtle),
+    rgba(197, 208, 201, 0.35)
+  );
+}
+
+.section-divider__count {
+  flex-shrink: 0;
+  padding: 5px 10px;
+  background-color: var(--color-header-bg);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: 999px;
+}
+
+/* Default (layar laptop): 3 kolom rapi & lapang */
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--grid-gap);
+  align-items: stretch;
+}

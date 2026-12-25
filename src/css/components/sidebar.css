@@ -1,0 +1,328 @@
+/* ==========================================================================
+   LEFT MINIMAL MENU SIDEBAR — Smooth Hover Reveal Drawer
+   --------------------------------------------------------------------------
+   Keadaan awal: hanya 1 tab chamfered vertikal ramping bertuliskan "MENU".
+   Saat di-hover (desktop), fokus keyboard, atau diketuk (mobile/touch):
+   - Ikon hamburger bermorfosis halus menjadi tanda silang (×).
+   - Panel drawer meluncur keluar halus tanpa menggeser grid project.
+   - Setiap tautan muncul berurutan (staggered slide + fade animation).
+   ========================================================================== */
+
+.side-menu {
+  position: sticky;
+  top: 24px;
+  z-index: 40;
+  flex: 0 0 var(--sidebar-width);
+  width: var(--sidebar-width);
+  margin-top: -2px;
+}
+
+/* --- Trigger Tab Minimal (Chamfered Top-Right & Bottom-Right 45°) --- */
+.side-menu__trigger {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  padding: 20px 6px 22px;
+  border: 0;
+  background: transparent;
+  color: var(--color-ink-primary);
+  cursor: pointer;
+  isolation: isolate;
+  transition: color var(--transition-fast);
+}
+
+/* Outer bevel polygon = border 1.5px */
+.side-menu__trigger::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background-color: var(--color-border-strong);
+  clip-path: polygon(
+    0 0,
+    calc(100% - 12px) 0,
+    100% 12px,
+    100% calc(100% - 12px),
+    calc(100% - 12px) 100%,
+    0 100%
+  );
+  transition:
+    background-color var(--transition-med),
+    clip-path var(--transition-med);
+}
+
+/* Inner fill polygon = permukaan tab */
+.side-menu__trigger::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-color: var(--color-header-bg);
+  clip-path: polygon(
+    0 var(--border-width),
+    calc(100% - 12.62px) var(--border-width),
+    calc(100% - var(--border-width)) 12.62px,
+    calc(100% - var(--border-width)) calc(100% - 12.62px),
+    calc(100% - 12.62px) calc(100% - var(--border-width)),
+    0 calc(100% - var(--border-width))
+  );
+  transition:
+    background-color var(--transition-med),
+    clip-path var(--transition-med);
+}
+
+/* Saat terbuka, sisi kanan tab diratakan agar menyatu mulus ke drawer */
+.side-menu:hover .side-menu__trigger,
+.side-menu:focus-within .side-menu__trigger,
+.side-menu.is-open .side-menu__trigger {
+  color: var(--color-ink-inverse);
+}
+
+.side-menu:hover .side-menu__trigger::before,
+.side-menu:focus-within .side-menu__trigger::before,
+.side-menu.is-open .side-menu__trigger::before {
+  background-color: var(--color-accent);
+  clip-path: polygon(0 0, 100% 0, 100% 0, 100% 100%, 100% 100%, 0 100%);
+}
+
+.side-menu:hover .side-menu__trigger::after,
+.side-menu:focus-within .side-menu__trigger::after,
+.side-menu.is-open .side-menu__trigger::after {
+  background-color: var(--color-accent);
+  clip-path: polygon(0 0, 100% 0, 100% 0, 100% 100%, 100% 100%, 0 100%);
+}
+
+/* --- Animated Hamburger → X Icon --- */
+.side-menu__burger {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 16px;
+  height: 12px;
+  flex-shrink: 0;
+}
+
+.side-menu__burger span {
+  display: block;
+  width: 100%;
+  height: 1.75px;
+  border-radius: 2px;
+  background-color: currentColor;
+  transform-origin: center;
+  transition:
+    transform 300ms cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 200ms ease,
+    width 240ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.side-menu__burger span:nth-child(2) {
+  width: 72%;
+}
+
+.side-menu:hover .side-menu__burger span:nth-child(1),
+.side-menu:focus-within .side-menu__burger span:nth-child(1),
+.side-menu.is-open .side-menu__burger span:nth-child(1) {
+  transform: translateY(5.1px) rotate(45deg);
+}
+
+.side-menu:hover .side-menu__burger span:nth-child(2),
+.side-menu:focus-within .side-menu__burger span:nth-child(2),
+.side-menu.is-open .side-menu__burger span:nth-child(2) {
+  opacity: 0;
+  transform: scaleX(0.2);
+}
+
+.side-menu:hover .side-menu__burger span:nth-child(3),
+.side-menu:focus-within .side-menu__burger span:nth-child(3),
+.side-menu.is-open .side-menu__burger span:nth-child(3) {
+  transform: translateY(-5.1px) rotate(-45deg);
+}
+
+/* --- Label Vertikal "MENU" --- */
+.side-menu__label {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+/* --- Floating Slide-Out Drawer Panel (tanpa menggeser grid!) --- */
+.side-menu__panel {
+  position: absolute;
+  top: 0;
+  left: 100%;
+  width: 214px;
+  background-color: var(--color-card-bg);
+  border: var(--border-width) solid var(--color-accent);
+  border-left: 0;
+  border-radius: 0 3px 3px 0;
+  box-shadow:
+    6px 6px 0 rgba(38, 83, 65, 0.16),
+    0 14px 32px rgba(28, 35, 32, 0.08);
+  overflow: hidden;
+
+  /* Keadaan tertutup: halus mengkerut ke kiri */
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateX(-14px) scaleX(0.92);
+  transform-origin: left center;
+  transition:
+    opacity 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 280ms cubic-bezier(0.16, 1, 0.3, 1),
+    visibility 0s linear 260ms;
+}
+
+.side-menu:hover .side-menu__panel,
+.side-menu:focus-within .side-menu__panel,
+.side-menu.is-open .side-menu__panel {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateX(0) scaleX(1);
+  transition:
+    opacity 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 340ms cubic-bezier(0.16, 1, 0.3, 1),
+    visibility 0s linear 0s;
+}
+
+.side-menu__panel-inner {
+  padding: 6px;
+}
+
+.side-menu__list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+/* Staggered reveal animasi untuk tiap tautan */
+.side-menu__item {
+  opacity: 0;
+  transform: translateX(-12px);
+  transition:
+    opacity 180ms ease,
+    transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.side-menu:hover .side-menu__item,
+.side-menu:focus-within .side-menu__item,
+.side-menu.is-open .side-menu__item {
+  opacity: 1;
+  transform: translateX(0);
+  transition:
+    opacity 280ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 360ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.side-menu:hover .side-menu__item:nth-child(1),
+.side-menu:focus-within .side-menu__item:nth-child(1),
+.side-menu.is-open .side-menu__item:nth-child(1) {
+  transition-delay: 45ms;
+}
+
+.side-menu:hover .side-menu__item:nth-child(2),
+.side-menu:focus-within .side-menu__item:nth-child(2),
+.side-menu.is-open .side-menu__item:nth-child(2) {
+  transition-delay: 95ms;
+}
+
+.side-menu:hover .side-menu__item:nth-child(3),
+.side-menu:focus-within .side-menu__item:nth-child(3),
+.side-menu.is-open .side-menu__item:nth-child(3) {
+  transition-delay: 145ms;
+}
+
+.side-menu:hover .side-menu__item:nth-child(4),
+.side-menu:focus-within .side-menu__item:nth-child(4),
+.side-menu.is-open .side-menu__item:nth-child(4) {
+  transition-delay: 195ms;
+}
+
+/* --- Link Row inside Expanded Drawer --- */
+.side-menu__link {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 10px 12px;
+  border-radius: 2px;
+  color: var(--color-ink-primary);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  line-height: 1;
+  transition:
+    background-color var(--transition-fast),
+    color var(--transition-fast),
+    transform var(--transition-fast);
+}
+
+.side-menu__link:hover,
+.side-menu__link:focus-visible {
+  background-color: var(--color-accent-soft);
+  color: var(--color-accent-ink);
+  transform: translateX(3px);
+  outline-offset: -2px;
+}
+
+.side-menu__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  color: var(--color-accent-text);
+  transition: transform var(--transition-fast);
+}
+
+.side-menu__icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+.side-menu__link-text {
+  flex: 1 1 auto;
+  white-space: nowrap;
+}
+
+.side-menu__arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 13px;
+  height: 13px;
+  flex-shrink: 0;
+  opacity: 0.4;
+  transition:
+    opacity var(--transition-fast),
+    transform var(--transition-fast);
+}
+
+.side-menu__arrow svg {
+  width: 100%;
+  height: 100%;
+}
+
+.side-menu__link:hover .side-menu__icon,
+.side-menu__link:focus-visible .side-menu__icon {
+  transform: scale(1.1);
+}
+
+.side-menu__link:hover .side-menu__arrow,
+.side-menu__link:focus-visible .side-menu__arrow {
+  opacity: 1;
+  transform: translate(2px, -2px);
+}

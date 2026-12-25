@@ -1,0 +1,60 @@
+/* ==========================================================================
+   DESIGN TOKENS — Fresh Alabaster & Botanical Sage Palette
+   --------------------------------------------------------------------------
+   Alternatif yang lebih segar, bersih, dan TIDAK kusam/abu dibanding warm
+   stone pekat, sambil tetap mempertahankan kenyamanan mata secara ilmiah:
+   1. Canvas off-white lembut (#F7F7F4) meredam silau tanpa terasa abu.
+   2. Kartu porcelain terang (#FEFEFC) memberi kontras elevasi bersih & tajam.
+   3. Sentuhan botanical sage sangat tipis (#EDF2EE / #EEF2EF) pada header,
+      tab sidebar, dan bar GitHub terasa segar karena panjang gelombang hijau
+      berada di tengah spektrum visual (minim kelelahan akomodasi mata).
+   4. Teks soft charcoal-pine (#1C2320) di atas porcelain (#FEFEFC) menghasilkan
+      kontras 15.87:1 — jauh melampaui WCAG AAA tanpa ekstrem 21:1.
+   ========================================================================== */
+
+:root {
+  /* --- Surface Hierarchy (Fresh Porcelain & Subtle Sage Mist) --- */
+  --color-canvas: #f7f7f4;          /* Latar halaman segar (bukan abu kusam) */
+  --color-header-bg: #edf2ee;       /* Header & tab sidebar (sage mist tipis) */
+  --color-card-bg: #fefefc;         /* Kartu bersih porcelain paper */
+  --color-card-bg-hover: #f7faf8;   /* Highlight sage sangat halus saat hover */
+  --color-card-footer: #eef2ef;     /* Bar repo GitHub selaras header */
+
+  /* --- Ink & Typography Colors (Soft Charcoal-Pine) --- */
+  --color-ink-primary: #1c2320;     /* Judul & teks utama (kontras 14.1:1 - 15.9:1) */
+  --color-ink-secondary: #4b5751;   /* Deskripsi project (kontras 6.7:1 - 7.5:1) */
+  --color-ink-muted: #5a6660;       /* Meta, indeks NO.01, footer (kontras 5.6:1 - 5.9:1) */
+  --color-ink-url: #2d4037;         /* Teks tautan repo GitHub (kontras 9.8:1) */
+  --color-ink-inverse: #fafbf9;     /* Teks / ikon di atas aksen gelap (kontras 8.4:1) */
+
+  /* --- Structural Borders --- */
+  --color-border-strong: #2f3b35;   /* Garis tegas kartu, header, & tab */
+  --color-border-subtle: #c5d0c9;   /* Frame ticks & garis halus editorial */
+
+  /* --- Accent (Deep Botanical Pine) --- */
+  --color-accent: #265341;          /* Hover tab, kotak ↗, & fill bar GitHub */
+  --color-accent-text: #23503e;     /* Teks aksen (kontras 8.1:1 - 8.6:1) */
+  --color-accent-soft: #dfeae3;     /* Tinting halus hover sidebar tab */
+  --color-accent-ink: #1d3d30;      /* Teks di atas tinting (kontras 9.7:1) */
+
+  /* --- Typography Families --- */
+  --font-mono: 'JetBrains Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular,
+    Menlo, Monaco, Consolas, 'Courier New', monospace;
+  --font-sans: 'IBM Plex Sans', ui-sans-serif, system-ui, -apple-system,
+    'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+
+  /* --- Border, Elevation & Motion --- */
+  --border-width: 1.5px;
+  --radius-card: 2px;
+  --radius-icon: 2px;
+  --shadow-rest: 0 2px 6px rgba(28, 35, 32, 0.035);
+  --shadow-hover: 4px 4px 0 var(--color-accent);
+  --transition-fast: 180ms cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-med: 240ms cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* --- Layout Metrics --- */
+  --header-height: clamp(192px, 26vh, 248px);
+  --sidebar-width: 46px;
+  --grid-gap: clamp(20px, 2vw, 28px);
+  --content-max-width: 1840px;
+}
