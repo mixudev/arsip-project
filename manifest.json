@@ -1,0 +1,19 @@
+{
+  "name": "MIXUDEV — Arsip Project",
+  "short_name": "MIXUDEV",
+  "description": "Arsip project pilihan MIXUDEV.",
+  "lang": "id-ID",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F7F7F4",
+  "theme_color": "#EDF2EE",
+  "icons": [
+    {
+      "src": "icon.jpeg",
+      "sizes": "2048x2048",
+      "type": "image/jpeg",
+      "purpose": "any maskable"
+    }
+  ]
+}

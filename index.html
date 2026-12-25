@@ -8,6 +8,9 @@
     content="MIXUDEV — Arsip project pilihan oleh Lazuardi Mandegar. Koleksi eksperimen web, aplikasi, alat developer, dan eksplorasi desain."
   />
   <meta name="theme-color" content="#EDF2EE" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="icon.jpeg" type="image/jpeg" />
+  <link rel="apple-touch-icon" href="icon.jpeg" />
   <title>MIXUDEV — Arsip Project by Lazuardi Mandegar</title>
 
   <!-- Fonts: JetBrains Mono (arsip & judul) + IBM Plex Sans (deskripsi nyaman dibaca) -->
@@ -107,5 +110,12 @@
   <script defer src="src/js/modules/projects/projects.store.js"></script>
   <script defer src="src/js/modules/projects/projects.renderer.js"></script>
   <script defer src="src/js/app.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js');
+      });
+    }
+  </script>
 </body>
 </html>
