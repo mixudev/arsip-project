@@ -4,7 +4,7 @@
    Monitor    (≥1560px): 4 kolom
    Laptop     (880px–1559px): 3 kolom
    Tablet     (600px–879px): 2 kolom
-   Mobile     (<600px): 1 kolom + bar MENU minimal dengan slide-down panel
+   Mobile     (<600px): 1 kolom + tautan sosial langsung tampil 4 kolom
    ========================================================================== */
 
 @media (min-width: 1560px) {
@@ -41,7 +41,7 @@
   }
 
   .side-menu__trigger {
-    padding: 18px 5px 20px;
+    padding: 20px 5px;
   }
 }
 
@@ -70,7 +70,7 @@
     padding-top: 0;
   }
 
-  /* Pada mobile: bar MENU ringkas di atas, membuka dropdown halus ke bawah */
+  /* Pada mobile: sembunyikan tombol MENU, tampilkan 4 tautan langsung */
   .side-menu {
     position: sticky;
     top: 0;
@@ -83,129 +83,80 @@
   }
 
   .side-menu__trigger {
-    flex-direction: row;
-    justify-content: flex-start;
-    gap: 10px;
-    padding: 12px 16px;
+    display: none;
   }
 
-  .side-menu__trigger::before,
-  .side-menu__trigger::after,
-  .side-menu:hover .side-menu__trigger::before,
-  .side-menu:hover .side-menu__trigger::after,
-  .side-menu:focus-within .side-menu__trigger::before,
-  .side-menu:focus-within .side-menu__trigger::after,
-  .side-menu.is-open .side-menu__trigger::before,
-  .side-menu.is-open .side-menu__trigger::after {
-    clip-path: none;
-  }
-
-  .side-menu__trigger::before {
-    background-color: transparent;
-  }
-
-  .side-menu__trigger::after {
-    background-color: transparent;
-  }
-
-  .side-menu__label {
-    writing-mode: horizontal-tb;
-    font-size: 0.72rem;
-    letter-spacing: 0.14em;
-  }
-
-  /* Pada mobile pakai slide-down berbasis CSS grid-template-rows agar super mulus */
-  .side-menu__panel {
+  .side-menu__panel,
+  .side-menu:hover .side-menu__panel,
+  .side-menu:focus-within .side-menu__panel,
+  .side-menu.is-open .side-menu__panel {
     position: static;
     width: 100%;
-    display: grid;
-    grid-template-rows: 0fr;
+    background-color: transparent;
     border: 0;
     border-radius: 0;
     box-shadow: none;
-    transform: none;
     opacity: 1;
     visibility: visible;
-    pointer-events: none;
-    transition:
-      grid-template-rows 300ms cubic-bezier(0.16, 1, 0.3, 1);
-  }
-
-  .side-menu:hover .side-menu__panel,
-  .side-menu:focus-within .side-menu__panel {
-    /* Di mobile hanya buka lewat class .is-open (tap/click) agar tidak nyangkut */
-    grid-template-rows: 0fr;
-    pointer-events: none;
-    transform: none;
-  }
-
-  .side-menu.is-open .side-menu__panel {
-    grid-template-rows: 1fr;
-    border-top: 1px solid var(--color-border-subtle);
     pointer-events: auto;
     transform: none;
-  }
-
-  .side-menu:hover .side-menu__trigger,
-  .side-menu:focus-within .side-menu__trigger {
-    color: var(--color-ink-primary);
-  }
-
-  .side-menu:hover .side-menu__trigger::after,
-  .side-menu:focus-within .side-menu__trigger::after {
-    background-color: transparent;
-  }
-
-  .side-menu.is-open .side-menu__trigger {
-    color: var(--color-ink-inverse);
-  }
-
-  .side-menu.is-open .side-menu__trigger::after {
-    background-color: var(--color-accent);
-  }
-
-  .side-menu:hover .side-menu__burger span:nth-child(1),
-  .side-menu:hover .side-menu__burger span:nth-child(2),
-  .side-menu:hover .side-menu__burger span:nth-child(3) {
-    transform: none;
-    opacity: 1;
-  }
-
-  .side-menu.is-open .side-menu__burger span:nth-child(1) {
-    transform: translateY(5.1px) rotate(45deg);
-  }
-
-  .side-menu.is-open .side-menu__burger span:nth-child(2) {
-    opacity: 0;
-    transform: scaleX(0.2);
-  }
-
-  .side-menu.is-open .side-menu__burger span:nth-child(3) {
-    transform: translateY(-5.1px) rotate(-45deg);
+    transition: none;
   }
 
   .side-menu__panel-inner {
-    overflow: hidden;
     padding: 0;
   }
 
   .side-menu__list {
-    padding: 8px;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0;
+    width: 100%;
   }
 
+  .side-menu__item,
   .side-menu:hover .side-menu__item,
-  .side-menu:focus-within .side-menu__item {
-    opacity: 0;
-    transform: translateY(-6px);
-  }
-
-  .side-menu__item {
-    transform: translateY(-6px);
-  }
-
+  .side-menu:focus-within .side-menu__item,
   .side-menu.is-open .side-menu__item {
+    min-width: 0;
     opacity: 1;
-    transform: translateY(0);
+    transform: none;
+    transition: none;
+  }
+
+  .side-menu__item + .side-menu__item {
+    border-left: var(--border-width) solid var(--color-border-strong);
+  }
+
+  .side-menu__link {
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    padding: 11px 4px;
+    border-radius: 0;
+    font-size: 0.6rem;
+    letter-spacing: 0.03em;
+    text-align: center;
+  }
+
+  .side-menu__link:hover,
+  .side-menu__link:focus-visible {
+    transform: none;
+  }
+
+  .side-menu__icon {
+    width: 15px;
+    height: 15px;
+  }
+
+  .side-menu__link-text {
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .side-menu__arrow {
+    display: none;
   }
 
   .archive-main {
