@@ -84,6 +84,15 @@
       websiteUrl: 'https://jadwal-sholat-omega.vercel.app/',
       githubUrl: 'https://github.com/mixudev-labs/jadwal-sholat',
     },
+    {
+      id: 'qr-generator',
+      category: 'website',
+      title: 'QR Generator',
+      description:
+        'Aplikasi web untuk membuat kode QR dengan cepat dan mudah langsung dari browser.',
+      websiteUrl: 'https://qr-generator-nine-drab.vercel.app/',
+      githubUrl: 'https://github.com/mixudev-labs/QR-Generator',
+    },
 
     // --- PACKAGE ---
     {
