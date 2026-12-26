@@ -102,6 +102,15 @@
       websiteUrl: 'https://cipher-key-pi.vercel.app/',
       githubUrl: 'https://github.com/mixudev-labs/Password-Generator',
     },
+    {
+      id: 'timer-stopwatch',
+      category: 'website',
+      title: 'Timer Stopwatch',
+      description:
+        'Aplikasi web untuk mengatur timer dan stopwatch dengan antarmuka sederhana langsung dari browser.',
+      websiteUrl: 'https://kronos-iota-nine.vercel.app/',
+      githubUrl: 'https://github.com/mixudev-labs/Timer-Stopwatch',
+    },
 
     // --- PACKAGE ---
     {
