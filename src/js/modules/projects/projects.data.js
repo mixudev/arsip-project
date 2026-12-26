@@ -93,6 +93,15 @@
       websiteUrl: 'https://qr-generator-nine-drab.vercel.app/',
       githubUrl: 'https://github.com/mixudev-labs/QR-Generator',
     },
+    {
+      id: 'password-generator',
+      category: 'website',
+      title: 'Password Generator',
+      description:
+        'Aplikasi web untuk membuat password yang kuat dan aman dengan cepat langsung dari browser.',
+      websiteUrl: 'https://cipher-key-pi.vercel.app/',
+      githubUrl: 'https://github.com/mixudev-labs/Password-Generator',
+    },
 
     // --- PACKAGE ---
     {
