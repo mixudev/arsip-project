@@ -1,7 +1,7 @@
 {
-  "name": "MIXUDEV — Arsip Project",
+  "name": "MIXUDEV",
   "short_name": "MIXUDEV",
-  "description": "Arsip project pilihan MIXUDEV.",
+  "description": "Koleksi eksperimen web, aplikasi, alat developer, dan eksplorasi desain MIXUDEV.",
   "lang": "id-ID",
   "start_url": "./",
   "scope": "./",
